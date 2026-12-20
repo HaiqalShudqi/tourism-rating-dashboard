@@ -1,0 +1,850 @@
+{
+  "project": {
+    "title": "Pemodelan Rating Wisatawan Berdasarkan Karakteristik Perjalanan dan Atraksi Wisata Menggunakan Regresi Logistik Ordinal",
+    "course": "Final Project Analisis Data Statistik",
+    "language": "Bahasa Indonesia",
+    "significance_level": 0.05
+  },
+  "dataset": {
+    "nama_dataset": "Dataset 2 — TripAdvisor Transactions/Reviews",
+    "jumlah_observasi": 52930,
+    "jumlah_variabel": 15,
+    "nama_kolom": [
+      "TransactionId",
+      "UserId",
+      "VisitYear",
+      "VisitMonth",
+      "Rating",
+      "VisitModeId",
+      "VisitMode",
+      "AttractionId",
+      "Attraction",
+      "AttractionTypeId",
+      "AttractionType",
+      "Destination",
+      "ContenentId",
+      "Continent",
+      "AttractionAddress"
+    ],
+    "jumlah_pengguna_unik": 33530,
+    "jumlah_atraksi_unik": 30,
+    "periode_tahun": [
+      2013,
+      2022
+    ],
+    "distribusi_kategori": {
+      "Rating": {
+        "kategori": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "jumlah_kategori": 5
+      },
+      "VisitMode": {
+        "kategori": [
+          "Business",
+          "Couples",
+          "Family",
+          "Friends",
+          "Solo"
+        ],
+        "jumlah_kategori": 5
+      },
+      "AttractionType": {
+        "kategori": [
+          "Ancient Ruins",
+          "Ballets",
+          "Beaches",
+          "Caverns & Caves",
+          "Flea & Street Markets",
+          "Historic Sites",
+          "History Museums",
+          "National Parks",
+          "Nature & Wildlife Areas",
+          "Neighborhoods",
+          "Points of Interest & Landmarks",
+          "Religious Sites",
+          "Spas",
+          "Speciality Museums",
+          "Volcanos",
+          "Water Parks",
+          "Waterfalls"
+        ],
+        "jumlah_kategori": 17
+      },
+      "Destination": {
+        "kategori": [
+          "Bali",
+          "Malang",
+          "Yogyakarta"
+        ],
+        "jumlah_kategori": 3
+      },
+      "Continent": {
+        "kategori": [
+          "Africa",
+          "America",
+          "Asia",
+          "Australia & Oceania",
+          "Europe"
+        ],
+        "jumlah_kategori": 5
+      },
+      "VisitYear": {
+        "kategori": [
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022"
+        ],
+        "jumlah_kategori": 10
+      },
+      "VisitMonth": {
+        "kategori": [
+          "1",
+          "10",
+          "11",
+          "12",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "jumlah_kategori": 12
+      }
+    },
+    "missing_per_kolom": {
+      "TransactionId": 0,
+      "UserId": 0,
+      "VisitYear": 0,
+      "VisitMonth": 0,
+      "Rating": 0,
+      "VisitModeId": 0,
+      "VisitMode": 0,
+      "AttractionId": 0,
+      "Attraction": 0,
+      "AttractionTypeId": 0,
+      "AttractionType": 0,
+      "Destination": 0,
+      "ContenentId": 0,
+      "Continent": 0,
+      "AttractionAddress": 0
+    }
+  },
+  "analysis": {
+    "metode_utama": "Ordinal Logistic Regression — cumulative logit",
+    "distribusi": "logit",
+    "model": {
+      "Model 1": "VisitMode + AttractionType",
+      "Model 2": "VisitMode + AttractionType + Destination + Continent + VisitYear + VisitMonth",
+      "Model 3": "Model 2 + VisitMode × Destination"
+    },
+    "kategori_referensi": {
+      "VisitMode": "Couples",
+      "AttractionType": "Nature & Wildlife Areas",
+      "Destination": "Bali",
+      "Continent": "Asia",
+      "VisitYear": "2013",
+      "VisitMonth": "1"
+    },
+    "catatan_model": [
+      "Rating merupakan variabel ordinal dengan kategori 1–5.",
+      "Odds ratio diinterpretasikan relatif terhadap kategori referensi.",
+      "OR > 1 menunjukkan odds berada pada kategori rating lebih tinggi yang lebih besar.",
+      "OR < 1 menunjukkan odds berada pada kategori rating lebih tinggi yang lebih kecil.",
+      "Hasil merupakan asosiasi, bukan hubungan sebab-akibat.",
+      "Jangan menyatakan proportional odds terpenuhi hanya berdasarkan diagnostik koefisien lintas batas; diagnostik notebook bukan uji Brant formal."
+    ],
+    "model_fit": [
+      {
+        "Nama Model": "Model 1",
+        "Jumlah Observasi": 52930,
+        "Jumlah Prediktor": 20,
+        "Log-Likelihood": -62608.23431336344,
+        "AIC": 125264.46862672688,
+        "BIC": 125477.51004028333,
+        "Konvergen": true,
+        "Iterasi": 96,
+        "Peringatan": "-"
+      },
+      {
+        "Nama Model": "Model 2",
+        "Jumlah Observasi": 52930,
+        "Jumlah Prediktor": 46,
+        "Log-Likelihood": -62386.50849388099,
+        "AIC": 124873.01698776198,
+        "BIC": 125316.85326600457,
+        "Konvergen": true,
+        "Iterasi": 154,
+        "Peringatan": "-"
+      },
+      {
+        "Nama Model": "Model 3",
+        "Jumlah Observasi": 52930,
+        "Jumlah Prediktor": 54,
+        "Log-Likelihood": -62371.4322695235,
+        "AIC": 124858.864539047,
+        "BIC": 125373.71462180842,
+        "Konvergen": true,
+        "Iterasi": 172,
+        "Peringatan": "-"
+      }
+    ],
+    "lrt_model2_vs_model3": [
+      {
+        "Model Pembanding": "Model 2 vs Model 3",
+        "LogLik Model 2": -62386.50849388099,
+        "LogLik Model 3": -62371.4322695235,
+        "Statistik LRT": 30.152448714972707,
+        "df": 8,
+        "p-value": 0.00019865463058402644,
+        "Keputusan": "Interaksi signifikan"
+      }
+    ],
+    "joint_wald_model2": [
+      {
+        "Blok Variabel": "VisitMode",
+        "Jumlah Parameter": 4,
+        "Wald Chi-square": 43.89963434518487,
+        "df": 4,
+        "p-value": 6.731235006631165e-09,
+        "Keputusan": "Signifikan"
+      },
+      {
+        "Blok Variabel": "AttractionType",
+        "Jumlah Parameter": 16,
+        "Wald Chi-square": 3400.5834139322133,
+        "df": 16,
+        "p-value": 0.0,
+        "Keputusan": "Signifikan"
+      },
+      {
+        "Blok Variabel": "Destination",
+        "Jumlah Parameter": 2,
+        "Wald Chi-square": 143.50438009039496,
+        "df": 2,
+        "p-value": 6.89318285102672e-32,
+        "Keputusan": "Signifikan"
+      },
+      {
+        "Blok Variabel": "Continent",
+        "Jumlah Parameter": 4,
+        "Wald Chi-square": 44.70409052871143,
+        "df": 4,
+        "p-value": 4.580944247674126e-09,
+        "Keputusan": "Signifikan"
+      },
+      {
+        "Blok Variabel": "VisitYear",
+        "Jumlah Parameter": 9,
+        "Wald Chi-square": 187.22111489899433,
+        "df": 9,
+        "p-value": 1.5696769289224777e-35,
+        "Keputusan": "Signifikan"
+      },
+      {
+        "Blok Variabel": "VisitMonth",
+        "Jumlah Parameter": 11,
+        "Wald Chi-square": 93.06910533573138,
+        "df": 11,
+        "p-value": 4.164394918808165e-15,
+        "Keputusan": "Signifikan"
+      }
+    ]
+  },
+  "available_tables": [
+    {
+      "nama_tabel": "Overview",
+      "file": "tables/Overview.csv",
+      "jumlah_baris": 9,
+      "kolom": [
+        "Indikator",
+        "Nilai"
+      ]
+    },
+    {
+      "nama_tabel": "Audit Struktur",
+      "file": "tables/Audit_Struktur.csv",
+      "jumlah_baris": 9,
+      "kolom": [
+        "Tabel",
+        "Jumlah Baris",
+        "Jumlah Kolom",
+        "Jumlah Missing",
+        "Duplikasi Baris Penuh"
+      ]
+    },
+    {
+      "nama_tabel": "Primary Key",
+      "file": "tables/Primary_Key.csv",
+      "jumlah_baris": 9,
+      "kolom": [
+        "Tabel",
+        "Primary Key",
+        "Missing pada Key",
+        "Jumlah Key Duplikat",
+        "Jumlah Key Unik",
+        "Status Unik"
+      ]
+    },
+    {
+      "nama_tabel": "Missing Values",
+      "file": "tables/Missing_Values.csv",
+      "jumlah_baris": 32,
+      "kolom": [
+        "Tabel",
+        "Kolom",
+        "Jumlah Missing",
+        "Persentase Missing (%)"
+      ]
+    },
+    {
+      "nama_tabel": "Foreign Key",
+      "file": "tables/Foreign_Key.csv",
+      "jumlah_baris": 7,
+      "kolom": [
+        "Relasi",
+        "Jumlah Nilai Anak Non-Missing",
+        "Jumlah Tidak Cocok",
+        "Persentase Tidak Cocok (%)"
+      ]
+    },
+    {
+      "nama_tabel": "Validation",
+      "file": "tables/Validation.csv",
+      "jumlah_baris": 13,
+      "kolom": [
+        "Pemeriksaan",
+        "Hasil"
+      ]
+    },
+    {
+      "nama_tabel": "Destination Map",
+      "file": "tables/Destination_Map.csv",
+      "jumlah_baris": 30,
+      "kolom": [
+        "AttractionId",
+        "Attraction",
+        "AttractionCityId",
+        "Destination"
+      ]
+    },
+    {
+      "nama_tabel": "Rating Overall",
+      "file": "tables/Rating_Overall.csv",
+      "jumlah_baris": 5,
+      "kolom": [
+        "Rating",
+        "Frekuensi",
+        "Persentase (%)",
+        "Persentase Kumulatif (%)"
+      ]
+    },
+    {
+      "nama_tabel": "Rating VisitMode",
+      "file": "tables/Rating_VisitMode.csv",
+      "jumlah_baris": 5,
+      "kolom": [
+        "VisitMode",
+        "n_Rating_1",
+        "n_Rating_2",
+        "n_Rating_3",
+        "n_Rating_4",
+        "n_Rating_5",
+        "pct_Rating_1",
+        "pct_Rating_2",
+        "pct_Rating_3",
+        "pct_Rating_4",
+        "pct_Rating_5",
+        "Total",
+        "Median_Rating",
+        "Pct_Rating_4_5"
+      ]
+    },
+    {
+      "nama_tabel": "Rating Attraction",
+      "file": "tables/Rating_Attraction.csv",
+      "jumlah_baris": 17,
+      "kolom": [
+        "AttractionType",
+        "n_Rating_1",
+        "n_Rating_2",
+        "n_Rating_3",
+        "n_Rating_4",
+        "n_Rating_5",
+        "pct_Rating_1",
+        "pct_Rating_2",
+        "pct_Rating_3",
+        "pct_Rating_4",
+        "pct_Rating_5",
+        "Total",
+        "Median_Rating",
+        "Pct_Rating_4_5"
+      ]
+    },
+    {
+      "nama_tabel": "Rating Destination",
+      "file": "tables/Rating_Destination.csv",
+      "jumlah_baris": 3,
+      "kolom": [
+        "Destination",
+        "n_Rating_1",
+        "n_Rating_2",
+        "n_Rating_3",
+        "n_Rating_4",
+        "n_Rating_5",
+        "pct_Rating_1",
+        "pct_Rating_2",
+        "pct_Rating_3",
+        "pct_Rating_4",
+        "pct_Rating_5",
+        "Total",
+        "Median_Rating",
+        "Pct_Rating_4_5"
+      ]
+    },
+    {
+      "nama_tabel": "Rating Continent",
+      "file": "tables/Rating_Continent.csv",
+      "jumlah_baris": 5,
+      "kolom": [
+        "Continent",
+        "n_Rating_1",
+        "n_Rating_2",
+        "n_Rating_3",
+        "n_Rating_4",
+        "n_Rating_5",
+        "pct_Rating_1",
+        "pct_Rating_2",
+        "pct_Rating_3",
+        "pct_Rating_4",
+        "pct_Rating_5",
+        "Total",
+        "Median_Rating",
+        "Pct_Rating_4_5"
+      ]
+    },
+    {
+      "nama_tabel": "Year Frequency",
+      "file": "tables/Year_Frequency.csv",
+      "jumlah_baris": 10,
+      "kolom": [
+        "VisitYear",
+        "Jumlah Transaksi"
+      ]
+    },
+    {
+      "nama_tabel": "Month Frequency",
+      "file": "tables/Month_Frequency.csv",
+      "jumlah_baris": 12,
+      "kolom": [
+        "VisitMonth",
+        "Jumlah Transaksi"
+      ]
+    },
+    {
+      "nama_tabel": "Mode x Destination",
+      "file": "tables/Mode_x_Destination.csv",
+      "jumlah_baris": 5,
+      "kolom": [
+        "VisitMode",
+        "Bali",
+        "Malang",
+        "Yogyakarta"
+      ]
+    },
+    {
+      "nama_tabel": "Sparse Cells",
+      "file": "tables/Sparse_Cells.csv",
+      "jumlah_baris": 15,
+      "kolom": [
+        "VisitMode",
+        "Destination",
+        "Jumlah Transaksi",
+        "Status"
+      ]
+    },
+    {
+      "nama_tabel": "Kruskal Wallis",
+      "file": "tables/Kruskal_Wallis.csv",
+      "jumlah_baris": 2,
+      "kolom": [
+        "Variabel Pengelompokan",
+        "Jumlah Kelompok",
+        "N",
+        "Statistik H",
+        "p-value",
+        "Epsilon-squared",
+        "Keputusan (alpha=0.05)"
+      ]
+    },
+    {
+      "nama_tabel": "Bootstrap",
+      "file": "tables/Bootstrap.csv",
+      "jumlah_baris": 25,
+      "kolom": [
+        "Variabel",
+        "Kelompok",
+        "Jumlah Transaksi",
+        "Proporsi Rating 4–5 (%)",
+        "Batas Bawah 95% (%)",
+        "Batas Atas 95% (%)",
+        "Bootstrap Berhasil"
+      ]
+    },
+    {
+      "nama_tabel": "Model Fit",
+      "file": "tables/Model_Fit.csv",
+      "jumlah_baris": 3,
+      "kolom": [
+        "Nama Model",
+        "Jumlah Observasi",
+        "Jumlah Prediktor",
+        "Log-Likelihood",
+        "AIC",
+        "BIC",
+        "Konvergen",
+        "Iterasi",
+        "Peringatan"
+      ]
+    },
+    {
+      "nama_tabel": "Coef Model 1",
+      "file": "tables/Coef_Model_1.csv",
+      "jumlah_baris": 24,
+      "kolom": [
+        "Model",
+        "Prediktor",
+        "Koefisien",
+        "Std. Error",
+        "p-value",
+        "OR",
+        "OR CI 95% Bawah",
+        "OR CI 95% Atas",
+        "Signifikan 5%"
+      ]
+    },
+    {
+      "nama_tabel": "Coef Model 2",
+      "file": "tables/Coef_Model_2.csv",
+      "jumlah_baris": 50,
+      "kolom": [
+        "Model",
+        "Prediktor",
+        "Koefisien",
+        "Std. Error",
+        "p-value",
+        "OR",
+        "OR CI 95% Bawah",
+        "OR CI 95% Atas",
+        "Signifikan 5%"
+      ]
+    },
+    {
+      "nama_tabel": "Coef Model 3",
+      "file": "tables/Coef_Model_3.csv",
+      "jumlah_baris": 58,
+      "kolom": [
+        "Model",
+        "Prediktor",
+        "Koefisien",
+        "Std. Error",
+        "p-value",
+        "OR",
+        "OR CI 95% Bawah",
+        "OR CI 95% Atas",
+        "Signifikan 5%"
+      ]
+    },
+    {
+      "nama_tabel": "Joint Wald M2",
+      "file": "tables/Joint_Wald_M2.csv",
+      "jumlah_baris": 6,
+      "kolom": [
+        "Blok Variabel",
+        "Jumlah Parameter",
+        "Wald Chi-square",
+        "df",
+        "p-value",
+        "Keputusan"
+      ]
+    },
+    {
+      "nama_tabel": "LRT M2 vs M3",
+      "file": "tables/LRT_M2_vs_M3.csv",
+      "jumlah_baris": 1,
+      "kolom": [
+        "Model Pembanding",
+        "LogLik Model 2",
+        "LogLik Model 3",
+        "Statistik LRT",
+        "df",
+        "p-value",
+        "Keputusan"
+      ]
+    },
+    {
+      "nama_tabel": "Interaction Wald",
+      "file": "tables/Interaction_Wald.csv",
+      "jumlah_baris": 1,
+      "kolom": [
+        "Blok Variabel",
+        "Jumlah Parameter",
+        "Wald Chi-square",
+        "df",
+        "p-value",
+        "Keputusan"
+      ]
+    },
+    {
+      "nama_tabel": "PO Diagnostic",
+      "file": "tables/PO_Diagnostic.csv",
+      "jumlah_baris": 46,
+      "kolom": [
+        "Prediktor",
+        "Koefisien Minimum",
+        "Koefisien Maksimum",
+        "SD Koefisien antar-Batas",
+        "Jumlah Arah Positif",
+        "Jumlah Arah Negatif",
+        "Arah Berubah antar-Batas"
+      ]
+    },
+    {
+      "nama_tabel": "Pred Prob Mode",
+      "file": "tables/Pred_Prob_Mode.csv",
+      "jumlah_baris": 5,
+      "kolom": [
+        "VisitMode",
+        "P(Rating=1)",
+        "P(Rating=2)",
+        "P(Rating=3)",
+        "P(Rating=4)",
+        "P(Rating=5)",
+        "Jumlah"
+      ]
+    },
+    {
+      "nama_tabel": "Pred Prob ModeDest",
+      "file": "tables/Pred_Prob_ModeDest.csv",
+      "jumlah_baris": 15,
+      "kolom": [
+        "VisitMode",
+        "Destination",
+        "P(Rating=1)",
+        "P(Rating=2)",
+        "P(Rating=3)",
+        "P(Rating=4)",
+        "P(Rating=5)",
+        "Jumlah Aktual"
+      ]
+    },
+    {
+      "nama_tabel": "Dunn VisitMode",
+      "file": "tables/Dunn_VisitMode.csv",
+      "jumlah_baris": 10,
+      "kolom": [
+        "Variabel",
+        "Kelompok A",
+        "Kelompok B",
+        "n_A",
+        "n_B",
+        "Selisih Mean Rank (A-B)",
+        "Z",
+        "p-value",
+        "p-value Holm",
+        "Signifikan Holm"
+      ]
+    },
+    {
+      "nama_tabel": "Dunn AttractionType",
+      "file": "tables/Dunn_AttractionType.csv",
+      "jumlah_baris": 136,
+      "kolom": [
+        "Variabel",
+        "Kelompok A",
+        "Kelompok B",
+        "n_A",
+        "n_B",
+        "Selisih Mean Rank (A-B)",
+        "Z",
+        "p-value",
+        "p-value Holm",
+        "Signifikan Holm"
+      ]
+    }
+  ],
+  "available_figures": [
+    {
+      "file": "figures/00_kpi_ringkasan_dataset.png",
+      "nama": "00_kpi_ringkasan_dataset"
+    },
+    {
+      "file": "figures/00_tema_palete_ungu.png",
+      "nama": "00_tema_palete_ungu"
+    },
+    {
+      "file": "figures/01_distribusi_rating.png",
+      "nama": "01_distribusi_rating"
+    },
+    {
+      "file": "figures/02_rating_by_visitmode.png",
+      "nama": "02_rating_by_visitmode"
+    },
+    {
+      "file": "figures/03_rating_by_destination.png",
+      "nama": "03_rating_by_destination"
+    },
+    {
+      "file": "figures/04_rating_by_attraction_type.png",
+      "nama": "04_rating_by_attraction_type"
+    },
+    {
+      "file": "figures/05_transaksi_per_tahun.png",
+      "nama": "05_transaksi_per_tahun"
+    },
+    {
+      "file": "figures/06_transaksi_per_bulan.png",
+      "nama": "06_transaksi_per_bulan"
+    },
+    {
+      "file": "figures/07_heatmap_visitmode_destination.png",
+      "nama": "07_heatmap_visitmode_destination"
+    },
+    {
+      "file": "figures/08a_lollipop_rating_tinggi_visitmode_destination.png",
+      "nama": "08a_lollipop_rating_tinggi_visitmode_destination"
+    },
+    {
+      "file": "figures/08b_lollipop_rating_tinggi_attractiontype.png",
+      "nama": "08b_lollipop_rating_tinggi_attractiontype"
+    },
+    {
+      "file": "figures/09_heatmap_rating_tinggi_visitmode_destination.png",
+      "nama": "09_heatmap_rating_tinggi_visitmode_destination"
+    },
+    {
+      "file": "figures/10_kruskal_wallis_ukuran_efek.png",
+      "nama": "10_kruskal_wallis_ukuran_efek"
+    },
+    {
+      "file": "figures/11a_mean_rank_visitmode.png",
+      "nama": "11a_mean_rank_visitmode"
+    },
+    {
+      "file": "figures/11b_mean_rank_attractiontype.png",
+      "nama": "11b_mean_rank_attractiontype"
+    },
+    {
+      "file": "figures/12_dunn_visitmode.png",
+      "nama": "12_dunn_visitmode"
+    },
+    {
+      "file": "figures/13_dunn_attractiontype.png",
+      "nama": "13_dunn_attractiontype"
+    },
+    {
+      "file": "figures/14a_bootstrap_visitmode.png",
+      "nama": "14a_bootstrap_visitmode"
+    },
+    {
+      "file": "figures/14b_bootstrap_destination.png",
+      "nama": "14b_bootstrap_destination"
+    },
+    {
+      "file": "figures/14c_bootstrap_attractiontype.png",
+      "nama": "14c_bootstrap_attractiontype"
+    },
+    {
+      "file": "figures/15_perbandingan_model.png",
+      "nama": "15_perbandingan_model"
+    },
+    {
+      "file": "figures/16a_forest_or_attractiontype.png",
+      "nama": "16a_forest_or_attractiontype"
+    },
+    {
+      "file": "figures/16b_forest_or_mode_destination_continent.png",
+      "nama": "16b_forest_or_mode_destination_continent"
+    },
+    {
+      "file": "figures/16c_forest_or_tahun_bulan.png",
+      "nama": "16c_forest_or_tahun_bulan"
+    },
+    {
+      "file": "figures/17_joint_wald_test.png",
+      "nama": "17_joint_wald_test"
+    },
+    {
+      "file": "figures/18_likelihood_ratio_test.png",
+      "nama": "18_likelihood_ratio_test"
+    },
+    {
+      "file": "figures/19_forest_or_interaksi.png",
+      "nama": "19_forest_or_interaksi"
+    },
+    {
+      "file": "figures/20a_po_heatmap_koefisien.png",
+      "nama": "20a_po_heatmap_koefisien"
+    },
+    {
+      "file": "figures/20b_po_profil_visitmode_destination.png",
+      "nama": "20b_po_profil_visitmode_destination"
+    },
+    {
+      "file": "figures/21_prediksi_visitmode_model2.png",
+      "nama": "21_prediksi_visitmode_model2"
+    },
+    {
+      "file": "figures/22a_interaksi_peluang_rating5.png",
+      "nama": "22a_interaksi_peluang_rating5"
+    },
+    {
+      "file": "figures/22b_komposisi_prediksi_per_destinasi.png",
+      "nama": "22b_komposisi_prediksi_per_destinasi"
+    },
+    {
+      "file": "figures/23_ringkasan_rq1_rq4.png",
+      "nama": "23_ringkasan_rq1_rq4"
+    }
+  ],
+  "dashboard_requirements": {
+    "framework": "Streamlit",
+    "visualization": "Plotly",
+    "design": "Profesional, modern, elegan; warna navy/biru/putih dengan aksen ungu yang konsisten dengan output notebook",
+    "must_have_pages": [
+      "Overview",
+      "Dataset Exploration",
+      "EDA",
+      "Statistical Testing",
+      "Ordinal Logistic Regression",
+      "Interaction Analysis",
+      "Model Diagnostics & Robustness",
+      "Research Conclusion"
+    ],
+    "interactive_features": [
+      "Sidebar filters",
+      "Destination, VisitMode, AttractionType, VisitYear, VisitMonth filters",
+      "Dynamic KPI and charts for filtered EDA",
+      "Interactive Plotly charts with tooltips",
+      "Tabs and expandable explanations",
+      "Reset filters",
+      "Download filtered data and result tables as CSV",
+      "Show raw data in an optional interactive table"
+    ]
+  },
+  "important_rule": "Use exported CSV/PNG and metadata as the source of truth. Do not refit models or invent results inside Streamlit."
+}

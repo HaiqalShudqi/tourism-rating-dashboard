@@ -1,0 +1,24 @@
+FINAL PROJECT – DATASET 2
+Pemodelan Rating Wisatawan Berdasarkan Karakteristik Perjalanan dan Atraksi Wisata
+Menggunakan Regresi Logistik Ordinal
+
+RQ1 – Distribusi Rating
+Dataset terdiri atas 52,930 transaksi dari 33,530 pengguna. Rating yang paling sering diberikan adalah 5 (45.22%). Proporsi rating 4–5 secara keseluruhan adalah 79.16%. Distribusi per VisitMode, AttractionType, dan Destination ditampilkan pada tabel dan grafik EDA.
+
+RQ2 – Perbedaan Distribusi Rating
+Untuk VisitMode, hasil Kruskal–Wallis menunjukkan bukti perbedaan distribusi/ranking Rating (H=133.311; p=7.624e-28; epsilon-squared=0.00244). Untuk AttractionType, hasil Kruskal–Wallis menunjukkan bukti perbedaan distribusi/ranking Rating (H=3772.195; p=0; epsilon-squared=0.07099).
+
+RQ3 – Regresi Logistik Ordinal
+Model 2 konvergen. Berdasarkan joint Wald test, blok variabel yang signifikan pada alpha 0,05 adalah: VisitMode, AttractionType, Destination, Continent, VisitYear, VisitMonth. Arah dan besar asosiasi kategori individual perlu dibaca melalui OR, interval kepercayaan 95%, serta kategori referensi pada tabel koefisien.
+
+RQ4 – Interaksi VisitMode × Destination
+LRT menunjukkan bahwa penambahan interaksi VisitMode × Destination meningkatkan kecocokan model secara signifikan (chi-square=30.152, df=8, p=0.0001987). Terdapat bukti bahwa asosiasi VisitMode dengan Rating berbeda menurut Destination.
+
+CATATAN METODOLOGIS DAN KETERBATASAN
+1. Penelitian bersifat observasional; hasil ditafsirkan sebagai asosiasi, bukan sebab-akibat.
+2. UserId dapat memiliki beberapa transaksi sehingga observasi dalam pengguna yang sama berpotensi tidak independen.
+3. Kruskal–Wallis/Dunn standar tidak mengakomodasi cluster pengguna.
+4. Bootstrap dalam notebook ini membentuk interval proporsi rating 4–5 dengan pengguna sebagai unit resampling; ini bukan bootstrap koefisien ordinal.
+5. Pemeriksaan proportional odds yang disajikan merupakan diagnostik koefisien lintas batas kumulatif, bukan uji Brant formal.
+6. Interval bootstrap pada notebook ini untuk proporsi rating 4–5 per kelompok, bukan untuk koefisien ordinal. Standard error model ordinal masih menggunakan asumsi independensi transaksi.
+7. Semua kesimpulan akhir perlu memeriksa konvergensi, sel jarang, interval kepercayaan, dan tabel hasil lengkap.

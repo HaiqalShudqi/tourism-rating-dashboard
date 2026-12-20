@@ -1,0 +1,3 @@
+﻿Variabel Pengelompokan,Jumlah Kelompok,N,Statistik H,p-value,Epsilon-squared,Keputusan (alpha=0.05)
+VisitMode,5,52930,133.31100692799671,7.624050904158998e-28,0.0024432878021350348,Tolak H0
+AttractionType,17,52930,3772.194850878413,0.0,0.0709881286428366,Tolak H0

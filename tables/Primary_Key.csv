@@ -1,0 +1,10 @@
+﻿Tabel,Primary Key,Missing pada Key,Jumlah Key Duplikat,Jumlah Key Unik,Status Unik
+Transaction,TransactionId,0,0,52930,Valid
+User,UserId,0,0,33530,Valid
+Item,AttractionId,0,0,30,Valid
+Type,AttractionTypeId,0,0,17,Valid
+Mode,VisitModeId,0,0,6,Valid
+Continent,ContenentId,0,0,6,Valid
+Country,CountryId,0,0,165,Valid
+City,CityId,0,0,9143,Valid
+Region,RegionId,0,0,22,Valid

@@ -1,0 +1,2 @@
+﻿Model Pembanding,LogLik Model 2,LogLik Model 3,Statistik LRT,df,p-value,Keputusan
+Model 2 vs Model 3,-62386.50849388099,-62371.4322695235,30.152448714972707,8,0.00019865463058402644,Interaksi signifikan

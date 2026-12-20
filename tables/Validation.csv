@@ -1,0 +1,14 @@
+﻿Pemeriksaan,Hasil
+Jumlah transaksi sumber,52930
+Jumlah baris dataset terintegrasi,52930
+Jumlah TransactionId unik,52930
+Jumlah kolom,15
+Total missing pada variabel analisis,0
+Rating di luar 1–5,0
+VisitMonth di luar 1–12,0
+TransactionId duplikat,0
+Jumlah UserId unik,33530
+Jumlah kategori VisitMode,5
+Jumlah kategori AttractionType,17
+Jumlah kategori Destination,3
+Jumlah kategori Continent,5

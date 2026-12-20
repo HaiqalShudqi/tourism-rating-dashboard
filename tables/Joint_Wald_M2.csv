@@ -1,0 +1,7 @@
+﻿Blok Variabel,Jumlah Parameter,Wald Chi-square,df,p-value,Keputusan
+VisitMode,4,43.89963434518487,4,6.731235006631165e-09,Signifikan
+AttractionType,16,3400.5834139322133,16,0.0,Signifikan
+Destination,2,143.50438009039496,2,6.89318285102672e-32,Signifikan
+Continent,4,44.70409052871143,4,4.580944247674126e-09,Signifikan
+VisitYear,9,187.22111489899433,9,1.5696769289224777e-35,Signifikan
+VisitMonth,11,93.06910533573138,11,4.164394918808165e-15,Signifikan

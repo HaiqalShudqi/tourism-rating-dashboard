@@ -1,0 +1,8 @@
+﻿Relasi,Jumlah Nilai Anak Non-Missing,Jumlah Tidak Cocok,Persentase Tidak Cocok (%)
+Transaction.UserId → User.UserId,52930,0,0.0
+Transaction.AttractionId → Item.AttractionId,52930,0,0.0
+Transaction.VisitMode → Mode.VisitModeId,52930,0,0.0
+User.ContenentId → Continent.ContenentId,33530,0,0.0
+User.CountryId → Country.CountryId,33530,0,0.0
+User.CityId → City.CityId,33526,0,0.0
+User.RegionId → Region.RegionId,33530,0,0.0

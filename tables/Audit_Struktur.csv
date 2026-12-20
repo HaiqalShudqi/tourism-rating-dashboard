@@ -1,0 +1,10 @@
+﻿Tabel,Jumlah Baris,Jumlah Kolom,Jumlah Missing,Duplikasi Baris Penuh
+Transaction,52930,7,0,0
+User,33530,5,4,0
+Item,30,5,0,0
+Type,17,2,0,0
+Mode,6,2,0,0
+Continent,6,2,0,0
+Country,165,3,0,0
+City,9143,3,1,0
+Region,22,3,0,0
